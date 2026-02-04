@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Surprise 🎂</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- INTRO SCREEN -->
+    <div id="introScreen" class="screen active">
+      <div class="popup-card">
+        <h1 class="title"> Your special day is almost here Meri Jaaan 💋🎉</h1>
+        <div class="countdown">
+          <span id="countdownNumber">10</span>
+        </div>
+        <p class="small-text">
+          Just a little moment babeees ..... <br>
+          A small gift for my favourite person ❤️
+        </p>
+      </div>
+    </div>
+
+    <!-- BALLOON GAME -->
+    <div id="balloonScreen" class="screen">
+      <h1 class="heading">🎈 Pick a Balloon</h1>
+      <p class="subheading">Each balloon carries a little birthday feeling for you ❤️</p>
+
+      <div class="balloons">
+        <div class="balloon" onclick="pickBalloon(0)">🎈</div>
+        <div class="balloon" onclick="pickBalloon(1)">🎈</div>
+        <div class="balloon" onclick="pickBalloon(2)">🎈</div>
+        <div class="balloon" onclick="pickBalloon(3)">🎈</div>
+        <div class="balloon" onclick="pickBalloon(4)">🎈</div>
+        <div class="balloon" onclick="pickBalloon(5)">🎈</div>
+      </div>
+
+      <div class="message-box">
+        <p id="balloonMessage">Click a balloon to open your surprise ✨</p>
+      </div>
+
+      <button id="balloonContinueBtn" class="btn hidden" onclick="nextScreen('heartScreen')">
+        Continue ❤️
+      </button>
+    </div>
+
+    <!-- HEART UNLOCK -->
+    <div id="heartScreen" class="screen">
+      <h1 class="heading">❤️ Words from Heart</h1>
+      <p class="subheading">Tap the heart and let the words unfold ✨</p>
+
+      <button class="heart-btn" onclick="tapHeart()">❤️</button>
+      <p class="unlock-text">Heart <span id="heartCount">0</span>/4 unlocked</p>
+
+      <div class="message-box">
+        <p id="heartMessage">Tap the heart to unlock sweet messages 💌</p>
+      </div>
+
+      <button id="heartContinueBtn" class="btn hidden" onclick="nextScreen('musicScreen')">
+        Continue 🎶
+      </button>
+    </div>
+
+    <!-- MUSIC SCREEN -->
+    <div id="musicScreen" class="screen">
+      <h1 class="heading">🎶 This song says what the words can't</h1>
+
+      <div class="music-card">
+        <img src="J2.jpeg" class="song-photo" alt="Song Photo">
+
+        <h2 class="song-name">Tum Hi Ho 🫂❤️</h2>
+
+        <audio id="songAudio" src="song.mp3"></audio>
+
+        <div class="music-controls">
+          <button class="control-btn" onclick="rewindSong()">⏪</button>
+          <button id="playPauseBtn" class="control-btn" onclick="togglePlay()">▶️</button>
+          <button class="control-btn" onclick="forwardSong()">⏩</button>
+        </div>
+      </div>
+
+      <button class="btn" onclick="nextScreen('giftScreen')">
+        Continue 🎁
+      </button>
+    </div>
+
+    <!-- GIFT SCREEN -->
+    <div id="giftScreen" class="screen">
+      <h1 class="heading">🎁 Something is waiting for you</h1>
+      <p class="subheading">Tap the gift to open ✨</p>
+
+      <div class="gift" onclick="openGift()">🎁</div>
+
+      <button id="giftContinueBtn" class="btn hidden" onclick="nextScreen('letterScreen')">
+        Open Letter 💌
+      </button>
+    </div>
+
+    <!-- LETTER SCREEN -->
+    <div id="letterScreen" class="screen">
+      <h1 class="heading">💌 A Letter for You</h1>
+
+      <div class="letter-box">
+        <p id="letterText"></p>
+      </div>
+
+      <button id="celebrateBtn" class="btn hidden" onclick="nextScreen('cakeScreen')">
+        Celebrate Your Birthday 🎂
+      </button>
+    </div>
+
+    <!-- CAKE SCREEN -->
+    <div id="cakeScreen" class="screen">
+      <div class="ribbon">🎊 HAPPY BIRTHDAY 🎊</div>
+
+      <h1 class="heading">🎂 Birthday Time!</h1>
+
+      <button class="btn" onclick="bringCake()">Bring a Cake 🎂</button>
+
+      <div id="cakeArea" class="cake-area hidden">
+        <div class="cake">🎂</div>
+      </div>
+
+      <button id="cakeContinueBtn" class="btn hidden" onclick="nextScreen('sliderScreen')">
+        Continue 😙
+      </button>
+    </div>
+
+    <!-- SLIDER SCREEN -->
+    <div id="sliderScreen" class="screen">
+      <h1 id="sliderHeading" class="heading">✨ Slide to reveal your surprise</h1>
+
+
+      <input type="range" min="0" max="100" value="0" id="surpriseSlider" oninput="revealSurprise()">
+
+      <div id="surpriseContent" class="hidden">
+        <h2 class="big-text">🎉 HAPPY BIRTHDAY ❤️🎉</h2>
+        <p class="subheading">
+          Every day with you feels like a dream I never want to wake up from. Your smile lights up my darkest days, your laughter heals my tired heart, and your love makes me feel complete. I am so grateful to have you in my life, and I promise to love you, support you, and cherish you more with every passing day. You are my heart, my soul, and my forever. 🍫❤️‍🔥🔥
+        </p>
+
+        <button class="btn" onclick="finalSurprise()">
+          Final Surprise ❤️
+        </button>
+      </div>
+    </div>
+
+    <!-- FINAL SURPRISE SCREEN -->
+    <div id="finalScreen" class="screen">
+      <h1 class="heading">❤️ Surpriseeee ❤️</h1>
+      <p class="subheading">This is just for you Junaid meri jaaan😘🫂❤️</p>
+
+      <div id="emojiRain"></div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
